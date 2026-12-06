@@ -1,8 +1,8 @@
 import { PageSEO } from '@/components/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
+import { POSTS_PER_PAGE } from '@/lib/config'
 import ListLayout from '@/layouts/ListLayout'
-import { POSTS_PER_PAGE } from '../../blog'
 
 export async function getStaticPaths() {
   const totalPosts = await getAllFilesFrontMatter('blog')
@@ -10,17 +10,10 @@ export async function getStaticPaths() {
   const paths = Array.from({ length: totalPages }, (_, i) => ({
     params: { page: (i + 1).toString() },
   }))
-
-  return {
-    paths,
-    fallback: false,
-  }
+  return { paths, fallback: false }
 }
 
-export async function getStaticProps(context) {
-  const {
-    params: { page },
-  } = context
+export async function getStaticProps({ params: { page } }) {
   const posts = await getAllFilesFrontMatter('blog')
   const pageNumber = parseInt(page)
   const initialDisplayPosts = posts.slice(
@@ -31,14 +24,7 @@ export async function getStaticProps(context) {
     currentPage: pageNumber,
     totalPages: Math.ceil(posts.length / POSTS_PER_PAGE),
   }
-
-  return {
-    props: {
-      posts,
-      initialDisplayPosts,
-      pagination,
-    },
-  }
+  return { props: { posts, initialDisplayPosts, pagination } }
 }
 
 export default function PostPage({ posts, initialDisplayPosts, pagination }) {

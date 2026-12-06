@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { TbArrowBigUp } from 'react-icons/tb'
+import { HiArrowUp } from 'react-icons/hi'
 
 const ScrollTop = () => {
   const [show, setShow] = useState(false)
@@ -31,7 +31,7 @@ const ScrollTop = () => {
         <span className="shadow"></span>
         <span className="edge"></span>
         <span className="front">
-          <TbArrowBigUp className="h-5 w-5" />
+          <HiArrowUp className="h-5 w-5" />
         </span>
       </button>
     </div>
